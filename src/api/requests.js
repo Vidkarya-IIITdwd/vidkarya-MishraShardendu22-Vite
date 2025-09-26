@@ -60,6 +60,7 @@ const BLOGS = {
   getAll: '/api/blog/getAll',
   search: '/api/blog/search',
   searchTag: '/api/blog/searchTag',
+  updateViewsCount: '/api/blog/updateviews/:blogid',
   pagenation: 'api/blog/pagenation',
   getMyBlogs: '/api/get/myblogs',
 };
