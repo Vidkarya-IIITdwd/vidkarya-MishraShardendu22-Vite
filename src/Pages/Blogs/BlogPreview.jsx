@@ -41,9 +41,23 @@ function BlogPreview() {
     }
   }, [blogid, notify]);
 
+  const incrementViewCount = useCallback(async () => {
+    try {
+      await sendReqToServer({
+        axiosInstance: axios,
+        url: BLOGS.updateViewsCount.replace(':blogid', blogid),
+        method: 'GET',
+      });
+    } catch {
+      console.log("Failed to increment view count");
+    }
+  }, [blogid]);
+
   useEffect(() => {
     fetchBlog();
-  }, [fetchBlog]);
+    incrementViewCount();
+  }, [fetchBlog, incrementViewCount]);
+  
   return (
     <>
       <Navbar />
